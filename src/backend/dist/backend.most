@@ -1,0 +1,243 @@
+// Version: 1.0.0
+type BookAvailability__926089256 = {#available; #checkedOut; #reserved};
+type BookCondition__341693396 = {#fair; #good; #new_; #poor};
+type Book__473287601 =
+  {
+    author : Text;
+    availability : BookAvailability__926089256;
+    condition : BookCondition__341693396;
+    createdAt : Timestamp__301639476;
+    dueDate : ?Text;
+    id : ItemId__833640393;
+    isbn : Text;
+    price : Float;
+    reservedBy : ?UserId__158757552;
+    sellerId : UserId__158757552;
+    title : Text
+  };
+type CoinAction__182766444 =
+  {
+    #attend;
+    #bookReserve;
+    #bookReturn;
+    #login;
+    #lostFound;
+    #match;
+    #message;
+    #order;
+    #rsvp;
+    #sale
+  };
+type CoinTx__605319516 =
+  {
+    action : CoinAction__182766444;
+    amount : Int;
+    id : ItemId__833640393;
+    refId : Text;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EventType__417988997 = {#academic; #social; #sports};
+type Event__543096582 =
+  {
+    attendeeCount : Nat;
+    capacity : Nat;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    description : Text;
+    eventType : EventType__417988997;
+    id : ItemId__833640393;
+    location : Text;
+    organizer : UserId__158757552;
+    time : Text;
+    title : Text
+  };
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type ItemId__833640393 = Text;
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LostFoundItem__338720585 =
+  {
+    claimedBy : ?UserId__158757552;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    description : Text;
+    id : ItemId__833640393;
+    itemType : LostFoundType__990199709;
+    location : Text;
+    status : LostFoundStatus__408420089;
+    title : Text;
+    userId : UserId__158757552
+  };
+type LostFoundStatus__408420089 = {#open; #resolved};
+type LostFoundType__990199709 = {#found; #lost};
+type MatchStatus__427144453 = {#accepted; #declined; #pending};
+type Match__66421370 =
+  {
+    acceptedAt : ?Timestamp__301639476;
+    createdAt : Timestamp__301639476;
+    id : ItemId__833640393;
+    status : MatchStatus__427144453;
+    userId1 : UserId__158757552;
+    userId2 : UserId__158757552
+  };
+type Mentor__297747694 =
+  {
+    availability : Text;
+    bio : Text;
+    createdAt : Timestamp__301639476;
+    id : ItemId__833640393;
+    rate : Float;
+    subject : Text;
+    userId : UserId__158757552
+  };
+type Message__122134500 =
+  {
+    id : ItemId__833640393;
+    matchId : ItemId__833640393;
+    senderUserId : UserId__158757552;
+    text : Text;
+    timestamp : Timestamp__301639476
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type NotificationType__908192046 = {#coin; #event; #match; #message; #order};
+type Notification__264708741 =
+  {
+    id : ItemId__833640393;
+    message : Text;
+    notifType : NotificationType__908192046;
+    read : Bool;
+    refId : Text;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type OrderItem__241319351 =
+  {itemId : ItemId__833640393; name : Text; price : Float; quantity : Nat};
+type OrderStatus__272730104 = {#completed; #pending; #preparing; #ready};
+type Order__141779993 =
+  {
+    createdAt : Timestamp__301639476;
+    deliveryAddress : Text;
+    id : ItemId__833640393;
+    items : [OrderItem__241319351];
+    phone : Text;
+    status : OrderStatus__272730104;
+    total : Float;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type ProductCategory__881258261 =
+  {#books; #food; #general; #lostFound; #services};
+type Product__750902660 =
+  {
+    available : Bool;
+    category : ProductCategory__881258261;
+    condition : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : ItemId__833640393;
+    imageUrl : Text;
+    price : Float;
+    sellerId : UserId__158757552;
+    title : Text
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__41952412 = {#seller; #society; #student};
+type User__98118558 =
+  {
+    bio : Text;
+    coinBalance : Nat;
+    createdAt : Timestamp__301639476;
+    id : UserId__158757552;
+    lastLogin : Timestamp__301639476;
+    name : Text;
+    role : UserRole__41952412;
+    skills : Text;
+    verified : Bool
+  };
+actor {
+  stable var _coinCounter : Nat;
+  stable var _eventCounter : Nat;
+  stable var _orderCounter : Nat;
+  stable var _productCounter : Nat;
+  stable var _seeded : Bool;
+  stable var _userCounter : Nat;
+  stable books :
+    {
+      var root : Node__46230540<ItemId__833640393, Book__473287601>;
+      var size : Nat__490723111
+    };
+  stable coinTxs :
+    {
+      var root : Node__46230540<ItemId__833640393, CoinTx__605319516>;
+      var size : Nat__490723111
+    };
+  stable events :
+    {
+      var root : Node__46230540<ItemId__833640393, Event__543096582>;
+      var size : Nat__490723111
+    };
+  stable firstMessageSent :
+    {var root : Node__46230540<Text, Bool>; var size : Nat__490723111};
+  stable lostFoundItems :
+    {
+      var root : Node__46230540<ItemId__833640393, LostFoundItem__338720585>;
+      var size : Nat__490723111
+    };
+  stable matches :
+    {
+      var root : Node__46230540<ItemId__833640393, Match__66421370>;
+      var size : Nat__490723111
+    };
+  stable mentors :
+    {
+      var root : Node__46230540<ItemId__833640393, Mentor__297747694>;
+      var size : Nat__490723111
+    };
+  stable messages :
+    {
+      var root : Node__46230540<ItemId__833640393, Message__122134500>;
+      var size : Nat__490723111
+    };
+  stable notifications :
+    {
+      var root : Node__46230540<ItemId__833640393, Notification__264708741>;
+      var size : Nat__490723111
+    };
+  stable orders :
+    {
+      var root : Node__46230540<ItemId__833640393, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<ItemId__833640393, Product__750902660>;
+      var size : Nat__490723111
+    };
+  stable rsvps :
+    {
+      var root :
+        Node__46230540<ItemId__833640393, Set__532252804<UserId__158757552>>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, User__98118558>;
+      var size : Nat__490723111
+    }
+};

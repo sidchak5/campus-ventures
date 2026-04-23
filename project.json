@@ -1,0 +1,29 @@
+{
+  "overview": "Campus Ventures is a comprehensive campus platform combining a marketplace, social features, events, gamification, and campus tools. Students can browse and post marketplace listings across 5 categories, find teammates via Ping-Me swipe cards, RSVP to campus events, earn ADG Coins for daily activities, chat with matches, manage food orders, and explore a library hub — all within a single app with Internet Identity login and 3 user roles.",
+  "features": [
+    "Marketplace with 5 categories: General, Books, Food, Services, Lost & Found",
+    "Food ordering with cart, checkout, and order tracking",
+    "Dashboard with ADG Coins balance, leaderboard rank, events, orders, matches, and library hub",
+    "Ping-Me team finder with swipe cards and match-based chat",
+    "Events page with RSVP, filters, and coin rewards",
+    "ADG Coins gamification with leaderboard across all activities",
+    "Global floating chatbot with mock campus queries",
+    "In-app notifications for matches, orders, and coin rewards",
+    "Internet Identity login with 3 roles: student, seller, society/admin",
+    "Mini heatmap widget showing simulated crowd density"
+  ],
+  "category": "productivity",
+  "tags": [
+    "campus",
+    "marketplace",
+    "gamification",
+    "social",
+    "events",
+    "team-finder",
+    "library",
+    "food-ordering",
+    "leaderboard",
+    "chat"
+  ],
+  "last_updated": "2026-04-23T16:28:29.241Z"
+}

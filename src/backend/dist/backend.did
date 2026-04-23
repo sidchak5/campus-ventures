@@ -1,0 +1,288 @@
+type UserRole = 
+ variant {
+   seller;
+   society;
+   student;
+ };
+type UserId = principal;
+type User = 
+ record {
+   bio: text;
+   coinBalance: nat;
+   createdAt: Timestamp;
+   id: UserId;
+   lastLogin: Timestamp;
+   name: text;
+   role: UserRole;
+   skills: text;
+   verified: bool;
+ };
+type Timestamp = int;
+type ProductCategory = 
+ variant {
+   books;
+   food;
+   general;
+   lostFound;
+   services;
+ };
+type Product = 
+ record {
+   available: bool;
+   category: ProductCategory;
+   condition: text;
+   createdAt: Timestamp;
+   description: text;
+   id: ItemId;
+   imageUrl: text;
+   price: float64;
+   sellerId: UserId;
+   title: text;
+ };
+type OrderStatus = 
+ variant {
+   completed;
+   pending;
+   preparing;
+   ready;
+ };
+type OrderItem = 
+ record {
+   itemId: ItemId;
+   name: text;
+   price: float64;
+   quantity: nat;
+ };
+type Order = 
+ record {
+   createdAt: Timestamp;
+   deliveryAddress: text;
+   id: ItemId;
+   items: vec OrderItem;
+   phone: text;
+   status: OrderStatus;
+   total: float64;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type NotificationType = 
+ variant {
+   coin;
+   event;
+   match;
+   message;
+   order;
+ };
+type Notification = 
+ record {
+   id: ItemId;
+   message: text;
+   notifType: NotificationType;
+   read: bool;
+   refId: text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type Message = 
+ record {
+   id: ItemId;
+   matchId: ItemId;
+   senderUserId: UserId;
+   "text": text;
+   timestamp: Timestamp;
+ };
+type Mentor = 
+ record {
+   availability: text;
+   bio: text;
+   createdAt: Timestamp;
+   id: ItemId;
+   rate: float64;
+   subject: text;
+   userId: UserId;
+ };
+type MatchStatus = 
+ variant {
+   accepted;
+   declined;
+   pending;
+ };
+type Match = 
+ record {
+   acceptedAt: opt Timestamp;
+   createdAt: Timestamp;
+   id: ItemId;
+   status: MatchStatus;
+   userId1: UserId;
+   userId2: UserId;
+ };
+type LostFoundType = 
+ variant {
+   found;
+   lost;
+ };
+type LostFoundStatus = 
+ variant {
+   open;
+   resolved;
+ };
+type LostFoundItem = 
+ record {
+   claimedBy: opt UserId;
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   id: ItemId;
+   itemType: LostFoundType;
+   location: text;
+   status: LostFoundStatus;
+   title: text;
+   userId: UserId;
+ };
+type LeaderboardEntry = 
+ record {
+   coinBalance: nat;
+   name: text;
+   rank: nat;
+   userId: UserId;
+ };
+type ItemId = text;
+type EventType = 
+ variant {
+   academic;
+   social;
+   sports;
+ };
+type Event = 
+ record {
+   attendeeCount: nat;
+   capacity: nat;
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   eventType: EventType;
+   id: ItemId;
+   location: text;
+   organizer: UserId;
+   time: text;
+   title: text;
+ };
+type CoinTx = 
+ record {
+   action: CoinAction;
+   amount: int;
+   id: ItemId;
+   refId: text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type CoinAction = 
+ variant {
+   attend;
+   bookReserve;
+   bookReturn;
+   login;
+   lostFound;
+   match;
+   message;
+   order;
+   rsvp;
+   sale;
+ };
+type BookCondition = 
+ variant {
+   fair;
+   good;
+   new;
+   poor;
+ };
+type BookAvailability = 
+ variant {
+   available;
+   checkedOut;
+   "reserved";
+ };
+type Book = 
+ record {
+   author: text;
+   availability: BookAvailability;
+   condition: BookCondition;
+   createdAt: Timestamp;
+   dueDate: opt text;
+   id: ItemId;
+   isbn: text;
+   price: float64;
+   reservedBy: opt UserId;
+   sellerId: UserId;
+   title: text;
+ };
+service : {
+  addBook: (title: text, author: text, isbn: text, condition: BookCondition,
+   price: float64) -> (Book);
+  addCoinTx: (action: CoinAction, amount: int, refId: text) -> (CoinTx);
+  addLostFoundItem: (title: text, description: text, location: text, date:
+   text, itemType: LostFoundType) -> (LostFoundItem);
+  addMentor: (subject: text, rate: float64, availability: text, bio: 
+   text) -> (Mentor);
+  addNotification: (userId: UserId, notifType: NotificationType, message:
+   text, refId: text) -> (Notification);
+  addProduct: (title: text, description: text, price: float64, category:
+   ProductCategory, imageUrl: text, condition: text) -> (Product);
+  attendEvent: (eventId: ItemId) -> (bool);
+  claimLostFoundItem: (id: ItemId) -> (opt LostFoundItem);
+  clearNotifications: () -> ();
+  createEvent: (title: text, description: text, date: text, time: text,
+   location: text, capacity: nat, eventType: EventType) -> (Event);
+  createMatch: (targetUserId: UserId) -> (opt Match);
+  createOrder: (items: vec OrderItem, total: float64, deliveryAddress: 
+   text, phone: text) -> (Order);
+  dailyLogin: () -> (nat);
+  deleteProduct: (id: ItemId) -> (bool);
+  getAllBooks: () -> (vec Book) query;
+  getAllEvents: () -> (vec Event) query;
+  getAllLostFoundItems: () -> (vec LostFoundItem) query;
+  getAllMentors: () -> (vec Mentor) query;
+  getAllOrders: () -> (vec Order) query;
+  getAllProducts: () -> (vec Product) query;
+  getAllUsers: () -> (vec User) query;
+  getBook: (id: ItemId) -> (opt Book) query;
+  getEvent: (id: ItemId) -> (opt Event) query;
+  getLeaderboard: () -> (vec LeaderboardEntry) query;
+  getLostFoundByType: (itemType: LostFoundType) -> (vec LostFoundItem) query;
+  getLostFoundItem: (id: ItemId) -> (opt LostFoundItem) query;
+  getMatch: (id: ItemId) -> (opt Match) query;
+  getMatchMessages: (matchId: ItemId) -> (vec Message) query;
+  getMentor: (id: ItemId) -> (opt Mentor) query;
+  getMentorByUser: (userId: UserId) -> (opt Mentor) query;
+  getOrder: (id: ItemId) -> (opt Order) query;
+  getPingMeProfiles: () -> (vec User) query;
+  getProduct: (id: ItemId) -> (opt Product) query;
+  getProductsByCategory: (category: ProductCategory) -> (vec Product) query;
+  getUnreadCount: () -> (nat) query;
+  getUser: (id: UserId) -> (opt User) query;
+  getUserCoinBalance: (userId: UserId) -> (nat) query;
+  getUserCoinTxs: (userId: UserId) -> (vec CoinTx) query;
+  getUserMatches: () -> (vec Match) query;
+  getUserNotifications: () -> (vec Notification) query;
+  getUserOrders: () -> (vec Order) query;
+  getUserProfile: (userId: UserId) -> (opt User) query;
+  getUserRole: () -> (opt UserRole) query;
+  getUserRsvps: (userId: UserId) -> (vec Event) query;
+  isVerified: () -> (bool) query;
+  markNotificationRead: (id: ItemId) -> (bool);
+  registerUser: (name: text, role: UserRole) -> (User);
+  reserveBook: (id: ItemId) -> (opt Book);
+  respondToMatch: (id: ItemId, accept: bool) -> (opt Match);
+  returnBook: (id: ItemId) -> (opt Book);
+  rsvpEvent: (eventId: ItemId) -> (bool);
+  searchBooks: (searchTerm: text) -> (vec Book) query;
+  searchProducts: (queryText: text, category: opt ProductCategory) ->
+   (vec Product) query;
+  seedSampleData: () -> ();
+  sendMessage: (matchId: ItemId, "text": text) -> (opt Message);
+  updateOrderStatus: (id: ItemId, status: OrderStatus) -> (opt Order);
+  updateProduct: (id: ItemId, title: text, description: text, price: 
+   float64, available: bool) -> (opt Product);
+  updateUser: (name: text, bio: text, skills: text) -> (opt User);
+  verifyUser: (userId: UserId) -> (bool);
+}
